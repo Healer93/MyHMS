@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotel Guest Booking / Check‑In</title>
+  <link rel="stylesheet" href="hms.css">
+    
+</head>
+<body>
+  <div class="wrapper">
+    <div class="brand" aria-hidden="true">
+      <img src="images/hotel logo.jpg" alt="">
+      <div>
+        <div style="font-size:20px; font-weight:500;">VIP Hotel</div>
+        <div style="font-weight:700;">Guest Booking & Check‑In</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <header class="hero">
+        <h1>Guest Booking & Check‑In</h1>
+        <p>Kindly complete all required fields to proceed with your reservation.</p>
+      </header>
+
+      <form action="sbmit.php" method="POST" enctype="multipart/form-data">
+        <!-- PERSONAL INFORMATION -->
+        <section class="section">
+          <span class="section-title">Personal Information</span>
+          <div class="grid">
+            <div class="field">
+              <label for="first_name" class="required">First name</label>
+              <input id="first_name" name="first_name" type="text" autocomplete="given-name" required />
+            </div>
+            <div class="field">
+              <label for="last_name" class="required">Last name</label>
+              <input id="last_name" name="last_name" type="text" autocomplete="family-name" required />
+            </div>
+            <div class="field third">
+              <label for="Age">Age</label>
+              <input id="Age" name="Age" type="number" />
+            </div>
+            <div class="field third">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">— Select —</option>
+                <option>Female</option>
+                <option>Male</option>
+              </select>
+            </div>
+            <div class="field third">
+              <label for="nationality" class="required">Nationality</label>
+              <input id="nationality" name="nationality" type="text" required />
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT DETAILS -->
+        <section class="section">
+          <span class="section-title">Contact Details</span>
+          <div class="grid">
+            <div class="field">
+              <label for="phone" class="required">Phone number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="e.g., +233 24 123 4567" pattern="^[0-9+()\s-]{7,}$" required />
+              <div class="help">Include country code if international.</div>
+            </div>
+            <div class="field">
+              <label for="email" class="required">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field full">
+              <label for="address">Residential address</label>
+              <input id="address" name="address" type="text" autocomplete="street-address" />
+            </div>
+          </div>
+        </section>
+
+        <!-- IDENTIFICATION -->
+        <section class="section">
+          <span class="section-title">Identification</span>
+          <div class="grid">
+            <div class="field">
+              <label for="id_type" class="required">ID type</label>
+              <select id="id_type" name="id_type" required>
+                <option value="">— Select —</option>
+                <option>National ID</option>
+                <option>Passport</option>
+                <option>Driver's License</option>
+                <option>Voters ID</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="id_number" class="required">ID number</label>
+              <input id="id_number" name="id_number" type="text" required />
+            </div>
+            <div class="field third">
+              <label for="id_expiry">ID expiry date</label>
+              <input id="id_expiry" name="id_expiry" type="date" />
+            </div>
+            <div class="field full">
+              <!-- <label for="id_upload">Upload ID scan (optional)</label> 
+              <input id="id_upload" name="id_upload" type="file" accept="image/*,application/pdf" />
+              <div class="help">Accepted: JPG, PNG, PDF</div> -->
+            </div>
+          </div>
+        </section>
+
+        <!-- STAY DETAILS -->
+        <section class="section">
+          <span class="section-title">Stay Details</span>
+          <div class="grid">
+            <div class="field">
+              <label for="check_in" class="required">Check‑in date</label>
+              <input id="check_in" name="check_in_date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="check_out" class="required">Check‑out date</label>
+              <input id="check_out" name="check_out_date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="room_type" class="required">Room type</label>
+              <select id="room_type" name="room_type"  required>
+              <option value="">— Select —</option>
+              </select>
+              <!-- <select id="room_type" name="room_type" required> 
+                <option value="">— Select —</option>
+                <option>Single</option> 
+                <option>Double</option>
+                <option>Twin</option>
+                <option>Suite</option>
+              </select>-->
+            </div>
+            <div class="field">
+              <label for="adults" class="required">Number of Occupants</label>
+              <input id="adults" name="adults" type="number" min="1" max="10" value="1" required />
+            </div>
+            <div class="field">
+              <label for="children">Children</label>
+              <input id="children" name="children" type="number" min="0" max="10" value="0" />
+            </div>
+            <div class="field">
+              <label for="room_number" class="required">Room number</label>
+              <select id="room_number" name="room_number" required>
+              <option value="">-- Select Room Number --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for=amount>Amount</label>
+              <input id="amount" name="amount" type="number"/>
+            </div>
+            <div class="field full">
+              <label for="requests">Special requests (optional)</label>
+              <textarea id="requests" name="special_requests" placeholder="e.g., Late check‑in, accessibility needs, airport pickup"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAYMENT INFORMATION -->
+        <section class="section">
+          <span class="section-title">Payment Information</span>
+          <div class="grid">
+            <div class="field full">
+              <label class="required">Payment method</label>
+              <div class="inline-radio" role="radiogroup" aria-label="Payment method">
+                <label><input type="radio" name="payment_method" value="cash" required> Cash</label>
+                <label><input type="radio" name="payment_method" value="card" required> Card</label>
+                <label><input type="radio" name="payment_method" value="momo" required> Mobile Money</label>
+              </div>
+              <div class="help">Card/Mobile Money fields below are optional unless required at your property.</div>
+            </div>
+
+            <!-- Card details (optional) -->
+            <div class="field">
+              <label for="card_name">Name on card</label>
+              <input id="card_name" name="card_name" type="text" autocomplete="cc-name" />
+            </div>
+            <div class="field">
+              <label for="card_number">Card number</label>
+              <input id="card_number" name="card_number" type="text" inputmode="numeric" autocomplete="cc-number" pattern="^[0-9\s-]{12,19}$" placeholder="•••• •••• •••• ••••" />
+            </div>
+            <div class="field">
+              <label for="card_expiry">Expiry (MM/YY)</label>
+              <input id="card_expiry" name="card_expiry" type="text" inputmode="numeric" placeholder="MM/YY" pattern="^(0[1-9]|1[0-2])\/\d{2}$" />
+            </div>
+            <div class="field">
+              <label for="card_cvv">CVV</label>
+              <input id="card_cvv" name="card_cvv" type="text" inputmode="numeric" pattern="^\d{3,4}$" placeholder="123" />
+            </div>
+
+            <!-- MoMo details (optional) -->
+            <div class="field">
+              <label for="momo_network">MoMo Network</label>
+              <select id="momo_network" name="momo_network">
+                <option value="">— Select —</option>
+                <option>MTN</option>
+                <option>Telecel</option>
+                <option>AirtelTigo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="momo_number">MoMo Number</label>
+              <input id="momo_number" name="momo_number" type="tel" inputmode="tel" pattern="^[0-9+()\s-]{7,}$" />
+            </div>
+
+            <div class="field full">
+              <label for="billing_address">Billing address (optional)</label>
+              <input id="billing_address" name="billing_address" type="text" />
+            </div>
+          </div>
+        </section>
+
+        <!-- OTHER DETAILS -->
+        <section class="section">
+          <span class="section-title">Other Information</span>
+          <div class="grid">
+            <div class="field">
+              <label for="purpose">Purpose of visit</label>
+              <select id="purpose" name="purpose">
+                <option value="">— Select —</option>
+                <option>Business</option>
+                <option>Leisure</option>
+                <option>Conference</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vehicle_plate">Vehicle plate (if parking)</label>
+              <input id="vehicle_plate" name="vehicle_plate" type="text" />
+            </div>
+            <div class="field">
+              <label for="loyalty_id">Loyalty / Membership ID</label>
+              <input id="loyalty_id" name="loyalty_id" type="text" />
+            </div>
+            <div class="field">
+              <label for="emergency_name">Emergency contact name</label>
+              <input id="emergency_name" name="emergency_name" type="text" />
+            </div>
+            <div class="field">
+              <label for="emergency_phone">Emergency contact phone</label>
+              <input id="emergency_phone" name="emergency_phone" type="tel" inputmode="tel" pattern="^[0-9+()\s-]{7,}$" />
+            </div>
+          </div>
+        </section>
+
+        <!-- CONSENT & SUBMIT -->
+        <section class="section">
+          <span class="section-title">Consent & Policies</span>
+          <div class="consent">
+            <div class="row">
+              <input id="agree_terms" name="agree_terms" type="checkbox" required />
+              <label for="agree_terms" class="required">I agree to the hotel’s Terms & Conditions and House Rules.</label>
+            </div>
+            <div class="row">
+              <input id="agree_privacy" name="agree_privacy" type="checkbox" required />
+              <label for="agree_privacy" class="required">I consent to the processing of my personal data for booking and regulatory purposes.</label>
+            </div>
+            <div class="row">
+              <input id="marketing_optin" name="marketing_optin" type="checkbox" />
+              <label for="marketing_optin">Send me occasional offers and updates (optional).</label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="reset" class="btn btn-ghost">Reset</button>
+            <button type="submit" class="btn btn-primary">Submit Booking</button>
+          </div>
+        </section>
+      </form>
+
+      <div class="footer-note">Secure form • Your information is protected and used only for your reservation</div>
+    </div>
+  </div>
+  <script src="hms.js"></script>
+</body>
+</html>
